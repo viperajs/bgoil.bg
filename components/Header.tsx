@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUpRight, Clock, MapPin, Menu, Phone, X } from "lucide-react"
+import { ArrowUpRight, Clock, MapPin, Menu, Phone, Snowflake, X } from "lucide-react"
 import { contacts } from "@/lib/config"
+import Garland from "@/components/site/christmas/Garland"
+import { useChristmasSeason } from "@/components/site/christmas/useChristmasSeason"
 
 const navItems = [
   { name: "Начало", link: "/" },
@@ -18,6 +20,7 @@ export default function Header() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [stuck, setStuck] = useState(false)
+  const xmas = useChristmasSeason()
 
   useEffect(() => {
     const onScroll = () => setStuck(window.scrollY > 40)
@@ -50,6 +53,13 @@ export default function Header() {
             <span className="s-live" aria-hidden="true" />
             Отворено 24/7
           </span>
+          {xmas && (
+            <span className="s-topbar__item xm-greet">
+              <Snowflake aria-hidden="true" />
+              Весела Коледа и Честита Нова година!
+              <Snowflake aria-hidden="true" />
+            </span>
+          )}
           <div className="s-topbar__group">
             <a
               className="s-topbar__item s-topbar__hide"
@@ -99,6 +109,7 @@ export default function Header() {
             </button>
           </div>
         </div>
+        <Garland />
       </header>
 
       <div

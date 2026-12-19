@@ -3,8 +3,10 @@ import { Unbounded, Onest } from "next/font/google"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import RevealObserver from "@/components/site/RevealObserver"
+import Snowfall from "@/components/site/christmas/Snowfall"
 
 import "./site.css"
+import "./christmas.css"
 
 // И двата шрифта имат пълна кирилица.
 const display = Unbounded({
@@ -29,6 +31,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="content">{children}</main>
       <Footer />
       <RevealObserver />
+      <Snowfall />
     </div>
   )
 }
