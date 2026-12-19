@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Коледна украса на публичния сайт (components/site/christmas).
+   Показва се сама от 15 декември до 7 януари; извън сезона нищо от това не се рендерира.
+   Само публичните страници: админ панелът не зарежда този файл.
+   ========================================================================== */
+
+/* ---------- Гирлянда под хедъра ---------- */
+.xm-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+  animation: xm-in 0.9s var(--ease, ease) both;
+}
+.xm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.xm-garland__pine { position: absolute; left: 0; top: 0; z-index: 1; display: block; }
+
+/* ---------- Лампички ---------- */
+.xm-bulb {
+  position: absolute;
+  z-index: 2;
+  aspect-ratio: 16 / 30;
+  transform: translate(-50%, -3px) rotate(var(--rot));
+  transform-origin: 50% 0;
+}
+.xm-bulb__svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 1.5px rgba(19, 19, 22, 0.22));
+}
+.xm-bulb__halo,
+.xm-bulb__core {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  will-change: opacity, transform;
+}
+.xm-bulb__halo {
+  width: 360%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  animation: xm-glow var(--d) ease-in-out var(--dl) infinite;
+}
+.xm-bulb__core {
+  width: 78%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  mix-blend-mode: screen;
+  animation: xm-core var(--d) ease-in-out var(--dl) infinite;
+}
+
+/* ---------- Панделки ---------- */
+.xm-bow {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -44%);
+  filter: drop-shadow(0 3px 3px rgba(70, 0, 12, 0.28));
+}
+.xm-bow svg { display: block; }
+
+/* ---------- Висящи играчки ---------- */
+.xm-orn { position: absolute; z-index: 0; transform: translateX(-50%); }
+.xm-orn__swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: xm-swing var(--sw) ease-in-out var(--swd) infinite alternate;
+  will-change: transform;
+}
+.xm-orn__thread {
+  width: 1.2px;
+  height: var(--len);
+  margin-bottom: -1px;
+  background: linear-gradient(#8c6414, #e6b84f);
+}
+.xm-orn svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 9px rgba(19, 19, 22, 0.24));
+}
+
+/* ---------- Искрици ---------- */
+.xm-glint {
+  position: absolute;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(255, 196, 60, 0.95));
+  animation: xm-glint var(--d) ease-in-out var(--dl) infinite;
+}
+.xm-glint svg { display: block; }
+
+/* ---------- Сняг ---------- */
+.xm-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 45; /* под хедъра (50) и мобилното меню (60) */
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Поздрав в червената лента ---------- */
+.xm-greet { display: none; }
+.xm-greet svg { color: var(--sun); }
+@media (min-width: 1100px) {
+  .xm-greet { display: inline-flex; letter-spacing: 0.01em; }
+}
+
+/* ---------- Анимации ---------- */
+@keyframes xm-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes xm-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(0.7); }
+}
+@keyframes xm-core {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.1; }
+}
+@keyframes xm-swing {
+  from { transform: rotate(-4.5deg); }
+  to { transform: rotate(4.5deg); }
+}
+@keyframes xm-glint {
+  0%, 62%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  76% { opacity: 1; transform: scale(var(--s)) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xm-garland,
+  .xm-bulb__halo,
+  .xm-bulb__core,
+  .xm-orn__swing { animation: none; }
+  .xm-glint { display: none; }
+}
