@@ -4,6 +4,7 @@ import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import RevealObserver from "@/components/site/RevealObserver"
 import Snowfall from "@/components/site/christmas/Snowfall"
+import PeekingSanta from "@/components/site/christmas/PeekingSanta"
 
 import "./site.css"
 import "./christmas.css"
@@ -32,6 +33,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <RevealObserver />
       <Snowfall />
+      <PeekingSanta />
     </div>
   )
 }
