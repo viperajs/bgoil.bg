@@ -66,19 +66,22 @@ export default function Hero({ fuels, discountMessage }: HeroProps) {
         </div>
 
         <div className="s-hero__media">
-          <PineCorner pic="a" corner="tl" />
-          <PineCorner pic="b" corner="tr" />
-          <div className="s-hero__video">
-            <video
-              src="/hero.mp4"
-              poster="/hero-poster.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Бензиностанция BG OIL във Враца"
-            />
+          {/* Обвивката е за коледните клонки: така те стоят по ъглите на самото видео, а не на целия блок с цените. */}
+          <div className="xm-frame">
+            <PineCorner pic="a" corner="tl" />
+            <PineCorner pic="b" corner="tr" />
+            <div className="s-hero__video">
+              <video
+                src="/hero.mp4"
+                poster="/hero-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Бензиностанция BG OIL във Враца"
+              />
+            </div>
           </div>
           <PriceBoard fuels={fuels} className="s-board" />
         </div>

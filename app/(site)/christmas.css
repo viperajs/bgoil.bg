@@ -99,7 +99,9 @@
 .xm-glint svg { display: block; }
 
 /* ---------- Елхови ъгли (картинки от Higgsfield) ---------- */
-/* Обвивка на снимката в „Намерете ни“: рамката ѝ реже съдържанието, клонката стои отвън. */
+/* Обвивки на видеото в началото и на снимката в „Намерете ни“: рамките им режат съдържанието,
+   затова клонките стоят отвън, а процентите се смятат спрямо самото видео/снимка. */
+.xm-frame,
 .xm-photo { position: relative; }
 
 .xm-corner {
@@ -107,7 +109,7 @@
   z-index: 3;
   width: 42%;
   height: auto;
-  top: -9%;
+  top: -12%;
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 6px 8px rgba(40, 0, 6, 0.28));
@@ -121,9 +123,13 @@
 .xm-corner--tl { left: -7%; }
 .xm-corner--tr { right: -7%; transform: scaleX(-1); } /* огледално, затова анимацията е само прозрачност */
 .xm-photo .xm-corner { width: 46%; top: -8%; left: -9%; }
+@media (min-width: 620px) and (max-width: 900px) {
+  /* таблет: цените са вдясно от видеото през 18 px — клонката не бива да стига до тях */
+  .xm-frame .xm-corner--tr { right: -3%; }
+}
 @media (max-width: 640px) {
   /* на телефон по-малки, за да не закриват табелата „0–24“ */
-  .s-hero__media .xm-corner { width: 33%; top: -6%; }
+  .xm-frame .xm-corner { width: 33%; top: -14%; }
   .xm-photo .xm-corner { width: 38%; top: -6%; left: -5%; }
 }
 
@@ -135,22 +141,29 @@
   z-index: 55; /* над снега (45) и хедъра (50), под мобилното меню (60) */
   pointer-events: none;
 }
+.xm-santa__fig {
+  position: relative;
+  transform: translateY(110%); /* скрит под ръба на екрана */
+  transform-origin: 50% 100%;
+}
 .xm-santa img {
   display: block;
   width: auto;
   height: 200px;
-  transform: translateY(110%); /* скрит под ръба на екрана */
-  transform-origin: 50% 100%;
   filter: drop-shadow(0 -4px 14px rgba(19, 19, 22, 0.18));
   user-select: none;
 }
-.xm-santa[data-phase="up"] img {
-  pointer-events: auto;
-  cursor: pointer;
-  animation: xm-peek 7s var(--ease, ease) both;
+/* Натиска се само тялото му: прозрачните части на картинката не спират кликовете към линковете отдолу. */
+.xm-santa__hit { position: absolute; left: 28%; right: 20%; top: 12%; bottom: 0; }
+.xm-santa[data-phase="up"] .xm-santa__hit { pointer-events: auto; cursor: pointer; }
+.xm-santa[data-phase="up"] .xm-santa__fig { animation: xm-peek 7s var(--ease, ease) both; }
+.xm-santa[data-phase="bye"] .xm-santa__fig { animation: xm-santa-bye 0.45s ease-in both; }
+@media (max-height: 820px) {
+  /* лаптопи с нисък екран: по-малък, за да закрива по-малко от цените */
+  .xm-santa img { height: 150px; }
 }
-.xm-santa[data-phase="bye"] img { animation: xm-santa-bye 0.45s ease-in both; }
-@media (max-width: 640px) {
+@media (max-width: 640px), (max-height: 500px) {
+  /* телефон, и изправен, и легнал */
   .xm-santa { right: 10px; }
   .xm-santa img { height: 120px; }
 }

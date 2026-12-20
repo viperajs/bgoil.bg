@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { useChristmasSeason } from "./useChristmasSeason"
 
@@ -8,8 +8,8 @@ import { useChristmasSeason } from "./useChristmasSeason"
  * Дядо Коледа с пистолет за гориво (картинка от Higgsfield): на всяка страница,
  * 2 секунди след отварянето, се показва от долния десен ъгъл, помахва и след около
  * 6 секунди се скрива, после се връща на всеки 20 секунди. Натиснат ли го, се скрива
- * веднага и до края на посещението не се връща (sessionStorage). При „намалено
- * движение“ изобщо не се показва.
+ * веднага и до края на посещението не се връща (sessionStorage); същото прави и Esc
+ * от клавиатурата. При „намалено движение“ изобщо не се показва.
  */
 
 const OFF_KEY = "xm-santa-off"
@@ -48,9 +48,7 @@ export default function PeekingSanta() {
     }
   }, [on, pathname])
 
-  if (!on) return null
-
-  const hide = () => {
+  const hide = useCallback(() => {
     off.current = true
     setPhase("bye")
     try {
@@ -58,20 +56,33 @@ export default function PeekingSanta() {
     } catch {
       /* без запомняне: пак ще се скрие сега */
     }
-  }
+  }, [])
+
+  // Esc го спира от клавиатурата, докато е горе (движещото се съдържание трябва да може да се спре).
+  useEffect(() => {
+    if (phase !== "up") return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") hide()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [phase, hide])
+
+  if (!on) return null
 
   return (
     <div className="xm-santa" data-phase={phase} aria-hidden="true">
-      <img
-        src="/christmas/santa-fuel.webp"
-        alt=""
-        width={570}
-        height={440}
-        decoding="async"
-        draggable={false}
-        onClick={phase === "up" ? hide : undefined}
-        onAnimationEnd={() => setPhase("down")}
-      />
+      <div className="xm-santa__fig" onAnimationEnd={() => setPhase("down")}>
+        <img
+          src="/christmas/santa-fuel.webp"
+          alt=""
+          width={570}
+          height={440}
+          decoding="async"
+          draggable={false}
+        />
+        <span className="xm-santa__hit" onClick={phase === "up" ? hide : undefined} />
+      </div>
     </div>
   )
 }
