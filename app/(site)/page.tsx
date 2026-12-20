@@ -5,6 +5,7 @@ import ServicesSection from "@/components/ServicesSection"
 import FeaturedFuels from "@/components/FeaturedFuels"
 import MoneyTransferSection from "@/components/MoneyTransferSection"
 import Drop from "@/components/site/Drop"
+import PineCorner from "@/components/site/christmas/PineCorner"
 import { companyInfo, contacts } from "@/lib/config"
 import { getEffectiveFuels } from "@/lib/fuelStore"
 import { getActiveDiscountBannerMessage } from "@/lib/discountBannerStore"
@@ -130,14 +131,18 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="s-find__photo" data-rv style={{ ["--rv" as string]: "120ms" }}>
-            <img
-              src="/fuel-station-reference.png"
-              alt="Козирката на бензиностанция BG OIL във Враца"
-              loading="lazy"
-              width={1900}
-              height={1900}
-            />
+          {/* Обвивката е за коледната клонка: рамката на снимката реже всичко извън себе си. */}
+          <div className="xm-photo" data-rv style={{ ["--rv" as string]: "120ms" }}>
+            <PineCorner pic="b" corner="tl" />
+            <div className="s-find__photo">
+              <img
+                src="/fuel-station-reference.png"
+                alt="Козирката на бензиностанция BG OIL във Враца"
+                loading="lazy"
+                width={1900}
+                height={1900}
+              />
+            </div>
           </div>
         </div>
       </section>

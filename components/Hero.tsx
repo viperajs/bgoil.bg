@@ -3,6 +3,7 @@ import { ArrowRight, Navigation, Sparkles } from "lucide-react"
 import type { Fuel } from "@/lib/types"
 import { companyInfo, contacts } from "@/lib/config"
 import PriceBoard from "@/components/site/PriceBoard"
+import PineCorner from "@/components/site/christmas/PineCorner"
 
 const stats = [
   { value: "24/7", label: "Никога не затваряме" },
@@ -65,6 +66,8 @@ export default function Hero({ fuels, discountMessage }: HeroProps) {
         </div>
 
         <div className="s-hero__media">
+          <PineCorner pic="a" corner="tl" />
+          <PineCorner pic="b" corner="tr" />
           <div className="s-hero__video">
             <video
               src="/hero.mp4"
